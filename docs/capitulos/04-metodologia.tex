@@ -15,7 +15,7 @@ El trabajo se divide desde la búsqueda de información inicial hasta las prueba
   \fuente{elaboración propia.}
 \end{figure}
 
-A continuación se explica en qué consiste cada una de estas cuatro fases:
+Estas son las actividades principales de cada etapa:
 
 \begin{enumerate}
   \item \textbf{Fase 1. Estudio teórico, documentación y asesoramiento psicológico:} el primer paso ha sido buscar y leer bibliografía sobre narrativa digital \parencite{navarro2023}, narrativa ambiental \parencite{finestrat2018, boyero2025}, consonancia ludonarrativa \parencite{hernandez2024}, construcción de la identidad en videojuegos \parencite{cuadrado2020, gomez2026} y mecánicas adaptativas \parencite{tremblay2010, renderhub2023}. A la vez, he analizado varios juegos que me sirven de referencia tanto por cómo tratan la salud mental y la identidad —como \textit{Celeste} \parencite{maddy2018}, \textit{Gris} \parencite{nomada2018}, \textit{Night in the Woods} \parencite{infinitefall2017} o \textit{Tell Me Why} \parencite{dontnod2020}— como por sus sistemas para evaluar la forma de jugar del usuario —como \textit{Silent Hill: Shattered Memories} \parencite{climax2009}, \textit{Undertale} \parencite{fox2015} o \textit{Disco Elysium} \parencite{zaum2020}—. Además, al tratar un tema tan sensible como una crisis de identidad de género, esta fase incluye el asesoramiento de una especialista en psicología para enfocar bien los comportamientos del juego sin caer en estereotipos. Toda la bibliografía se ha citado siguiendo el formato APA que marca el Libro de Estilo de la \ac{EPS} \parencite{eps2015}.
@@ -23,6 +23,17 @@ A continuación se explica en qué consiste cada una de estas cuatro fases:
   \item \textbf{Fase 3. Desarrollo técnico de la arquitectura base en Unity:} antes de montar los escenarios definitivos de la demo, el trabajo se centra en programar en C\# la estructura interna del juego. Primero se prepara una base modular con eventos y \textit{ScriptableObjects} para poder cambiar las habilidades del jugador y el aspecto de la interfaz (\textit{Canvas}) en mitad de la partida sin dar fallos. Después se programa el Director de Alucinación en segundo plano, encargado de ir sumando las métricas de lo que hace el jugador en las tres dimensiones (ímpetu, cautela y templanza) para saber cuándo proponer un cambio.
   \item \textbf{Fase 4. Construcción del prototipo funcional y pruebas:} la última fase consiste en juntar todas las piezas en una demo jugable (\textit{vertical slice}) que muestre en la práctica cómo cambia el juego de un mundo a otro. Se montan los niveles en primera persona dentro de Unity colocando los \textit{billboards} \ac{2D} y las luces de \ac{URP}, y finalmente se hacen pruebas jugando distintas partidas para comprobar que el registro de acciones, la ventana de consentimiento y el cambio de mecánicas funcionan como deben.
 \end{enumerate}
+
+\section{Planificación Temporal}
+El desarrollo del proyecto se ha planificado en siete meses, de octubre de 2026 a abril de 2027, de manera que cada fase tenga tiempo suficiente para completarse y se pueda ir avanzando de forma progresiva. La Figura~\ref{fig:planificacion-temporal} muestra un diagrama de Gantt con la distribución temporal de las cuatro fases y sus tareas principales.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\textwidth]{Gantt.png}
+  \caption{Diagrama de Gantt con la planificación temporal del proyecto.}
+  \label{fig:planificacion-temporal}
+  \fuente{elaboración propia.}
+\end{figure}
 
 \section{Herramientas y Justificación Tecnológica}
 
