@@ -12,27 +12,15 @@ En este capítulo se detalla el \ac{GDD} y el apartado artístico del prototipo.
 \end{itemize}
 
 \subsection{Sinopsis y Giro Argumental}
-La partida sitúa inicialmente al jugador en lo que aparenta ser un apocalipsis zombi de supervivencia en primera persona, obligándole a avanzar por calles cerradas y enfrentarse a oleadas de infectados. 
-
-Sin embargo, conforme el jugador avanza a lo largo de tres mundos distintos, el escenario y las mecánicas cambian para revelar la realidad. El supuesto virus y los enemigos son una alucinación severa provocada por el agotamiento mental, la disforia de género y el miedo constante al rechazo social del protagonista \parencite{gomez2026}.
-
-Cada uno de estos tres mundos representa una etapa de su bloqueo emocional. Al alcanzar el tercer y último escenario, la alucinación se rompe por completo y la perspectiva vuelve a la realidad: los pasillos de su propio instituto. Allí, los zombis se transforman en las siluetas de sus compañeros de clase, a quienes debe atravesar para alcanzar un desenlace abierto en la azotea.
+El juego sitúa al personaje protagonista en el centro de un colapso apocalíptico. Lo que a primera vista aparenta ser la destrucción física de un mundo urbano decadente revela ser la representación externa del agotamiento mental causado por la disforia, la imposición de roles de género y el rechazo social acumulado. Para sobrevivir, el protagonista debe atravesar una serie de planos abstractos que personifican las etapas de su conflicto identitario, enfrentándose a manifestaciones físicas del escrutinio social y aprendiendo a reconocer su propio espacio e identidad.
 
 \section{Diseño Narrativo y Estructura de Mundos}
-El recorrido del juego se divide en tres mundos conectados entre sí. Entre un mundo y otro no solo cambia el estilo visual, sino también la forma de jugar (pasando del sigilo o la acción a los puzles y, finalmente, al avance directo entre la multitud), viéndose afectado cada escenario por cómo hayamos superado el anterior \parencite{tremblay2010, renderhub2023}:
-
-\begin{enumerate}
-  \item \textbf{Mundo 1: Calles de Cuarentena.} El juego comienza en callejones oscuros y edificios cerrados llenos de siluetas de infectados. El escenario está pensado para que el \textbf{sigilo}, fijarse en los caminos y esquivar el peligro sea la forma más segura de avanzar. Aun así, el jugador también puede intentar abrirse paso \textbf{por la fuerza}, enfrentándose directamente a los enemigos aunque le cueste mucho más esfuerzo y haga que el entorno se vuelva más hostil. Al final de este mundo toca superar a una manifestación que actúa como jefe: una \textit{entidad de la oscuridad} cuyas manos salen de las sombras para bloquear el paso.
-
-  \item \textbf{Mundo 2: El Laberinto Fracturado.} Al salir del primer mundo, la alucinación va a más y las calles se rompen formando un laberinto abstracto de pasillos y piezas flotantes. Aquí golpear deja de servir para nada y la clave para avanzar es tener \textbf{paciencia y resolver puzles}. La forma y dificultad de este laberinto cambian según cómo hayamos jugado en el Mundo 1:
-  \begin{itemize}
-    \item Si el jugador pasó el Mundo 1 \textit{a la fuerza}, el laberinto se vuelve más caótico, con caminos cambiantes, ruidos molestos y puzles que le obligan a parar y calmarse para poder seguir.
-    \item Si el jugador cruzó el Mundo 1 usando el \textit{sigilo y el cuidado}, el laberinto es más tranquilo y muestra pistas visuales sutiles en las paredes (\textit{narrativa ambiental}) que premian haberse fijado en los detalles.
-  \end{itemize}
-  Como cierre de este mundo aparece una segunda manifestación ligada a su identidad: un \textit{reflejo distorsionado del propio protagonista} que imita o entorpece nuestros pasos.
-
-  \item \textbf{Mundo 3: El Instituto y la Azotea.} En la recta final, el filtro de apocalipsis zombi se desmorona y el escenario nos devuelve al lugar real del conflicto: los pasillos del instituto. Las grandes oleadas de zombis empiezan a parpadear y mezclarse con siluetas de estudiantes cuyos murmullos y miradas tapan el camino. El pasillo obliga al jugador a caminar en \textbf{línea recta} hacia las escaleras que suben a la azotea. La manera de cruzar este último pasillo (apartando a la multitud por la fuerza, aguantando el agobio con una coraza mental o colándose en silencio por los huecos) y el tono de la escena final en la azotea dependerán de las habilidades que el jugador haya ido aceptando a lo largo de su partida \parencite{gomez2026, hernandez2024}.
-\end{enumerate}
+El desarrollo narrativo del juego se formula a través de tres mundos o dimensiones abstractas principales, cada una vinculada a un estado emocional y a un conjunto de estresores concretos:
+\begin{itemize}
+  \item Mundo 1: Vecindad Urbana: estructuras monolíticas, sombras fijas y entornos vacíos de vida. Simboliza la presión del entorno social y la necesidad forzada de adaptarse a expectativas externas. Las mecánicas iniciales son rígidas y restrictivas. Aquí el protagonista se enfrentará a dos manifestaciones abstractas: un ángel ciego y herido, y una entidad de la oscuridad sin cuerpo físico.
+  \item Mundo 2: Laberinto Fracturado: escenarios fragmentados, flotantes, caracterizados por geometrías inestables y ecos sonoros, creando un especie de laberinto complicado. Representa la fase más crítica del agotamiento psicológico e internalizado. Aquí es donde el sistema adaptativo empieza a sugerir mutaciones profundas en el control del personaje y se enfrenta a dos manifestaciones abstractas: un amigo olvidado el cual busca que le encuentren, y un reflejo mutado del propio protagonista.
+  \item Mundo 3: Azotea Libre: un plano de líneas depuradas, iluminación suave y espacio amplio. Esta etapa final es el desenlace que se adapta para ofrecer una resolución abierta cuyo tono e interpretación dependerá del perfil conductual consolidado a lo largo del juego. Aquí únicamente se dialogará directamente con el protagonista.
+\end{itemize}
 
 \section{Sistema de Mecánicas Adaptativas y Director de Alucinación}
 Al plantear cómo debía adaptarse el juego al usuario, descarté la idea de usar perfiles cerrados (como dividir a los jugadores únicamente en agresivos, pasivos o evasivos) porque acababan cayendo en estereotipos y limitaban mucho las opciones de una persona real. En su lugar, tomando como referencia los estudios sobre mecánicas adaptativas de \textcite{tremblay2010} y los sistemas que aprenden del estilo de juego en tiempo real \parencite{renderhub2023}, he diseñado un sistema basado en un \textbf{Vector Continuo de Afrontamiento}, controlado por un \textbf{Director de Alucinación} y por «Mecanismos de Defensa» creados con \textit{ScriptableObjects}.
@@ -83,7 +71,7 @@ Siguiendo los pasos de la Figura~\ref{fig:esquema-mecanicas}, este ciclo funcion
 \end{table}
 
 \section{Consentimiento del Jugador y Accesibilidad Emocional}
-En muchos juegos que cambian sus reglas por detrás sin avisar, el jugador acaba sintiendo que pierde el control de su propio personaje, provocando esa sensación de rechazo o desconexión que \textcite{gomez2026} describe como «paradoja de la desposesión». Para evitar que eso ocurra en mi proyecto, he incluido la mecánica del \textbf{Consentimiento Explícito}.
+En muchos juegos que cambian sus reglas por detrás sin avisar, el jugador acaba sintiendo que pierde el control de su propio personaje, provocando esa sensación de rechazo o desconexión que \textcite{gomez2026} describe como «paradoja de la desposesión». Para evitar que eso ocurra en mi proyecto, he incluido la mecánica del \textbf{consentimiento explícito}.
 
 Cada vez que el Director de Alucinación detecta que hemos jugado de una forma muy marcada al terminar una sección, aparece en pantalla un pensamiento interno del protagonista preguntándonos si queremos dejarnos llevar por esa reacción. El usuario tiene siempre dos opciones claras: \textbf{aceptar} el nuevo Mecanismo de Defensa (cambiando su habilidad y su interfaz) o \textbf{rechazarlo} para seguir jugando exactamente con los controles que ya tenía. Así me aseguro de que nadie se sienta obligado a jugar de una forma que no le gusta y de que sea el propio jugador quien decida cómo quiere que el protagonista afronte su proceso \parencite{gomez2026, hernandez2024}.
 
