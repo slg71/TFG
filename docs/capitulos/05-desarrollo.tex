@@ -149,15 +149,14 @@ En la Tabla~\ref{tab:DisenoEscenografico} se resume cómo se organiza cada uno d
 \end{table}
 
 \subsection{Iluminación y Diseño de Interfaz (UI) Adaptativa}
-Para conseguir que los pasillos en primera persona y los \textit{sprites} planos tengan atmósfera sin complicar el proyecto en Unity, utilizo la iluminación básica del paquete \textit{Universal Render Pipeline} (\ac{URP}) junto con niebla ambiental \parencite{unity2023}:
-
+Para hacer que los pasillos en primera persona y los \textit{sprites} queden bien sin complicarnos mucho la vida en Unity, uso la iluminación básica del \textit{Universal Render Pipeline} (\ac{URP}) junto con un poco de niebla ambiental \parencite{unity2023}:
 \begin{itemize}
-  \item En el \textbf{Mundo 1}, predomina la penumbra con focos de luz fijos (como farolas o luces de emergencia) que marcan claramente dónde nos ven los enemigos y qué rincones oscuros sirven para pasar en sigilo. Además, el jugador lleva una luz tenue frontal a modo de linterna corta que ilumina los \textit{billboards} cercanos.
-  \item En el \textbf{Mundo 2}, la luz acompaña a la resolución de los puzles: a medida que activamos mecanismos con calma, los pasillos del laberinto se van iluminando y despejando la niebla para señalar el camino correcto.
-  \item En el \textbf{Mundo 3}, el pasillo del instituto tiene una luz fría de fluorescentes que parpadea con la tensión de la multitud hasta que, al cruzar la puerta de la azotea, pasamos a una luz global cálida y suave que transmite alivio y calma.
+  \item \textbf{Mundo 1:} Hay bastante sombra, con algunas luces fijas (como farolas) y una linterna flojita en la cámara que ilumina lo que tenemos justo delante.
+  \item \textbf{Mundo 2:} La luz va cambiando según resolvemos los puzles; conforme nos calmamos y avanzamos, la niebla se va quitando para enseñar el camino.
+  \item \textbf{Mundo 3:} Usa una luz de fluorescentes fría que parpadea por el agobio de la gente, y al salir a la azotea cambia a un tono cálido más tranquilo.
 \end{itemize}
 
-Por último, al jugar en primera persona, la interfaz de usuario (\ac{UI}) cobra un papel fundamental porque representa directamente la vista y el estado mental del protagonista \parencite{gomez2026, hernandez2024}. En Unity se implementa con un único lienzo (\textit{Canvas}) sobre la pantalla que muestra el indicador de alucinación, los bordes de viñeta y el cuadro de diálogo del Consentimiento Explícito (que pausa el movimiento con \texttt{Time.timeScale = 0} mientras decidimos). Cuando el jugador acepta un Mecanismo de Defensa, el archivo \textit{ScriptableObject} cambia también el aspecto de esta interfaz según se indica en la Tabla~\ref{tab:CambioVisualUI}:
+Por otra parte, la interfaz (\ac{UI}) sirve para enseñar cómo está la mente del protagonista \parencite{gomez2026, hernandez2024}. Todo se monta en un único \textit{Canvas} en la pantalla que lleva la barrita de alucinación, los bordes oscuros y el cartelito para pedir el consentimiento explícito (que congela el juego con \texttt{Time.timeScale = 0} mientras decides). Cuando el jugador acepta un Mecanismo de Defensa, los \textit{ScriptableObjects} cambian el aspecto de los menús tal y como se ve en la Tabla~\ref{tab:CambioVisualUI}:
 
 \begin{table}[H]
   \centering
@@ -169,9 +168,9 @@ Por último, al jugar en primera persona, la interfaz de usuario (\ac{UI}) cobra
     \toprule
     Dimensión predominante & Estilo visual de la UI & Comportamiento en primera persona & Opacidad y efecto en pantalla \\
     \midrule
-    \textbf{Ímpetu} (fuerza) & Bordes angulosos, trazos gruesos de pincel y marcadores de tensión. & Fija y muy visible; tiembla ligeramente al golpear o chocar contra las oleadas. & Opacidad alta, viñeta rojiza/oscura en los bordes y alto contraste. \\
-    \textbf{Cautela} (sigilo) & Líneas muy finas, discretas y bordes difuminados. & Se encoge hacia las esquinas de la pantalla cuando nos metemos en zonas oscuras. & Opacidad baja (muy transparente) para dejar ver mejor en la penumbra. \\
-    \textbf{Templanza} (paciencia) & Trazos limpios, ordenados y equilibrados. & Estable y tranquila; ilumina suavemente los bordes al fijarnos en puzles o pistas. & Opacidad media con tonos claros que despejan la fatiga visual. \\
+    \textbf{Ímpetu} (fuerza) & Líneas más toscas, bordes con pico y marcas de tensión. & Se queda fija y se ve mogollón; tiembla si chocamos con enemigos. & Se ve bastante opaca, con los bordes rojizos y oscuros para dar agobio. \\
+    \textbf{Cautela} (sigilo) & Líneas finas y muy disimuladas. & Se esconde hacia las esquinas de la pantalla en las zonas oscuras. & Muy transparente para que no moleste y se pueda ver bien en la oscuridad. \\
+    \textbf{Templanza} (paciencia) & Trazos limpios y ordenados. & Va estable; se ilumina un poco por los bordes cuando miramos pistas. & Opacidad normal con tonos claritos para no cansar la vista. \\
     \bottomrule
   \end{tabularx}
   \fuente{elaboración propia.}
