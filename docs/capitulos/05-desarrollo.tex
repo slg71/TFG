@@ -1,7 +1,7 @@
 \chapter{Diseño del Videojuego (GDD) y Dirección Artística}
 \label{cap:desarrollo}
 
-En este capítulo se detalla el Documento de Diseño de Juego (\ac{GDD}) y el apartado artístico pensados para el prototipo. Siguiendo la idea de diseñar la narrativa y la jugabilidad de forma conectada \parencite{hernandez2024, navarro2023}, he organizado este \ac{GDD} para que tanto las mecánicas de cada nivel como el sistema adaptativo en segundo plano \parencite{tremblay2010, renderhub2023} y el estilo visual \parencite{finestrat2018, boyero2025} reflejen en todo momento el estado psicológico del protagonista. Los puntos principales que definen esta propuesta son el uso de una cámara en primera persona combinada con dibujos \ac{2D} planos (\textit{billboards} en 2.5D), un Director de Alucinación que evalúa cómo jugamos sin encerrarnos en perfiles rígidos y el sistema de consentimiento explícito para activar «Mecanismos de Defensa» mediante \textit{ScriptableObjects}.
+En este capítulo se detalla el \ac{GDD} y el apartado artístico del prototipo. Para conectar narrativa y jugabilidad \parencite{hernandez2024, navarro2023}, las mecánicas adaptativas \parencite{tremblay2010, renderhub2023} y la estética \parencite{finestrat2018, boyero2025} reflejan constantemente el estado psicológico del protagonista. La propuesta se fundamenta en tres elementos clave: la perspectiva 2.5D mediante \textit{billboards}, un Director de Alucinación dinámico y el consentimiento explícito para activar «Mecanismos de Defensa» usando \textit{ScriptableObjects}.
 
 \section{Concepto General y Sinopsis Argumental}
 \begin{itemize}
@@ -12,9 +12,11 @@ En este capítulo se detalla el Documento de Diseño de Juego (\ac{GDD}) y el ap
 \end{itemize}
 
 \subsection{Sinopsis y Giro Argumental}
-La partida empieza metiendo al jugador de lleno en lo que parece ser un apocalipsis zombi justo después de que el protagonista haya sufrido un mordisco. Durante el inicio del juego, tanto los escenarios como las mecánicas en primera persona buscan que el usuario piense que está ante un juego de supervivencia clásico: avanzar por calles cerradas, escapar o enfrentarse a oleadas de infectados y superar al jefe de cada zona. Sin embargo, conforme avanza la supuesta infección y pasamos de un mundo a otro, el aspecto visual y la forma de jugar van cambiando hasta descubrir qué está ocurriendo en realidad.
+La partida sitúa inicialmente al jugador en lo que aparenta ser un apocalipsis zombi de supervivencia en primera persona, obligándole a avanzar por calles cerradas y enfrentarse a oleadas de infectados. 
 
-Lo que al principio parecía un virus zombi y una horda de monstruos resulta ser una alucinación provocada por el agotamiento mental extremo, la disforia de género y el miedo al rechazo social acumulado en su día a día \parencite{gomez2026}. Cada mundo representa una etapa de este bloqueo interno hasta que, en el tercer y último escenario, la alucinación se rompe y el protagonista vuelve a la realidad: los pasillos de su propio instituto. Allí, las oleadas de zombis se transforman en las siluetas y miradas de sus compañeros de clase, a quienes debe atravesar avanzando en línea recta hacia la azotea para llegar a un desenlace abierto.
+Sin embargo, conforme el jugador avanza a lo largo de tres mundos distintos, el escenario y las mecánicas cambian para revelar la realidad. El supuesto virus y los enemigas son una alucinación severa provocada por el agotamiento mental, la disforia de género y el miedo constante al rechazo social del protagonista \parencite{gomez2026}.
+
+Cada uno de estos tres mundos representa una etapa de su bloqueo emocional. Al alcanzar el tercer y último escenario, la alucinación se rompe por completo y la perspectiva vuelve a la realidad: los pasillos de su propio instituto. Allí, los zombis se transforman en las siluetas de sus compañeros de clase, a quienes debe atravesar para alcanzar un desenlace abierto en la azotea.
 
 \section{Diseño Narrativo y Estructura de Mundos}
 El recorrido del juego se divide en tres mundos conectados entre sí. Entre un mundo y otro no solo cambia el estilo visual, sino también la forma de jugar (pasando del sigilo o la acción a los puzles y, finalmente, al avance directo entre la multitud), viéndose afectado cada escenario por cómo hayamos superado el anterior \parencite{tremblay2010, renderhub2023}:
@@ -104,7 +106,7 @@ Esta decisión tiene dos grandes ventajas para el proyecto: por un lado, me ahor
   \item Al jugar en primera persona, en la parte inferior de la pantalla solo necesitamos mostrar el boceto de las manos del protagonista, situando al jugador cara a cara frente a las hordas y manifestaciones que le cierran el paso.
   \item Las figuras que nos rodean son \textit{billboards} \ac{2D} de trazo suelto y expresivo que nos siguen con la mirada al pasar, lo que ayuda mucho a transmitir la sensación de sentirse observado y juzgado en los pasillos.
   \item El estilo de los dibujos imita la ilustración tradicional hecha a mano (con trazos de pincel, tinta y textura de papel bocetado) digitalizada para meterla en Unity, dejando así una base visual con personalidad que se pueda seguir puliendo en el futuro después de presentar el \ac{TFG}.
-  \item La paleta de colores va cambiando de un mundo a otro para acompañar el paso desde la oscuridad de la alucinación hasta la claridad de la azotea, tal como se detalla en la Tabla~\ref{tab:paleta}.
+  \item La paleta de colores va cambiando de un mundo a otro para acompañar el paso desde la oscuridad de la alucinación hasta la claridad de la azotea, tal como se detalla en la Tabla~\ref{tab:paleta}. Además, se han cuidado los contrastes para garantizar la \textbf{accesibilidad visual} de jugadores con daltonismo.
 \end{itemize}
 
 \begin{table}[H]
