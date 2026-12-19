@@ -15,15 +15,25 @@ public enum ModificadorMundo
     Ralentizar
 }
 
+public enum Dimension
+{
+    Ninguna,
+    Impetu,
+    Cautela,
+    Templanza
+}
+
 [CreateAssetMenu(fileName = "New Mecanismo Defensa", menuName = "Mecanismo Defensa")]
 public class MecanismoDefensaSO : ScriptableObject
 {
-    [Header("Mecanismo Defensa")]
+    [Header("Identificación")]
+    [SerializeField] private Dimension dimension;
     [SerializeField] private string nombreMecanismoDefensa;
     [SerializeField] private string tituloPrompt;
     [SerializeField][TextArea] private string textoPrompt;
 
-    [Range(1.0f, 2.0f)]
+    [Header("Jugabilidad")]
+    [Range(0.5f, 2.0f)]
     [SerializeField] private float multVelocidad;
     // radio de deteccion del mecanismo de defensa
     [Min(0.0f)]
@@ -34,6 +44,8 @@ public class MecanismoDefensaSO : ScriptableObject
     [Min(0.0f)]
     [SerializeField] private float cooldownHabilidad;
 
+    [SerializeField] private ModificadorMundo modificadorMundo;
+    
     [Header("UI")]
     // color de la víñeta UI
     [SerializeField] private Color colorUI;
@@ -43,8 +55,7 @@ public class MecanismoDefensaSO : ScriptableObject
     // vibracion UI
     [SerializeField] private bool vibracionUI;
 
-    [Header("Nivel Mundo")]
-    [SerializeField] private ModificadorMundo modificadorMundo;
+
 
     // métodos públicos para acceder a los campos privados
     public string getNombreMecanismoDefensa => nombreMecanismoDefensa;
@@ -58,4 +69,5 @@ public class MecanismoDefensaSO : ScriptableObject
     public float getOpacidadUI => opacidadUI;
     public bool getVibracionUI => vibracionUI;
     public ModificadorMundo getModificadorMundo => modificadorMundo;
+    public Dimension getDimension => dimension;
 }

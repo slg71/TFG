@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3726134427f3fb4ba0ab655f3b2a92a, type: 3}
+  m_Name: SO_Cautela_01
+  m_EditorClassIdentifier: 
+  dimension: 2
+  nombreMecanismoDefensa: DesplazamientoVelado
+  tituloPrompt: 
+  textoPrompt: 
+  multVelocidad: 1.1
+  radioDeteccion: 4
+  tipoHabilidad: 2
+  cooldownHabilidad: 2.5
+  modificadorMundo: 2
+  colorUI: {r: 0.16862746, g: 0.42352942, b: 0.6901961, a: 0}
+  opacidadUI: 0.15
+  vibracionUI: 0
