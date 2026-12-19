@@ -38,7 +38,7 @@ Al arrancar el ejecutable se muestra un **menú de inicio** minimalista con tres
 - **Pistas ambientales (Metáfora):** Taquillas suspendidas, puertas con símbolos y ecos lejanos de pasos de alguien que se aleja sin esperar.
 - **Evento clave / Manifestación:** **El Reflejo Mutado sin Ojos** *(bloquea e imita el paso)*.
   - *Desarrollo:* Un *billboard* con tu propia silueta pero sin ojos bloquea los cruces principales e imita tus desplazamientos laterales.
-  - *Resolución:* Al superar el encuentro aplicando tu estilo de juego (embestida, sigilo o calma), los ojos aparecen en el reflejo y el paso queda libre.
+  - *Resolución:* Al superar el encuentro aplicando tu estilo de juego (Ataque, sigilo o calma), los ojos aparecen en el reflejo y el paso queda libre.
 - **Condición de salida (*Trigger* final):** Abrir la puerta final → se dispara la **2.ª evaluación del *Director de Alucinación*** y el 2.º *Consentimiento Explícito*.
 
 #### 3. Mundo 3: *Instituto y Azotea*
@@ -60,7 +60,7 @@ Lógica de los puzles en primera persona:
 
 - **Puzle 2: El puente del reflejo inverso** *(Encuentro con el Reflejo Mutado sin Ojos)*
   - **Mecánica de interacción:** El *Reflejo sin Ojos* (*billboard* con la silueta del jugador) bloquea un pasillo estrecho copiando en espejo tu desplazamiento lateral (`X`) para impedir el paso.
-  - **Condición de resolución:** Superar el bloqueo aplicando tu mecánica o actitud: desplazarlo con *Embestida* (*Ímpetu*), cruzar cuando apagas la linterna en la oscuridad (*Cautela*) o detenerte por completo durante `3 segundos` hasta que deje de imitarte, recupere los ojos y se aparte (*Templanza*).
+  - **Condición de resolución:** Superar el bloqueo aplicando tu mecánica o actitud: desplazarlo con *Ataque* (*Ímpetu*), cruzar cuando apagas la linterna en la oscuridad (*Cautela*) o detenerte por completo durante `3 segundos` hasta que deje de imitarte, recupere los ojos y se aparte (*Templanza*).
 
 ### 1.4. Banco de Textos en Pantalla (*String Keys*)
 Claves de texto para cargar desde los `ScriptableObjects` o archivo JSON sin escribir frases fijas dentro de los scripts C#:
@@ -91,7 +91,7 @@ Configuración de partida antes de aceptar cualquier *Mecanismo de Defensa*:
 - **Interacción (`E`):** Activar puertas, mecanismos y objetos de puzle.
 - **Linterna (`F` / `Click Der`):** Encender o apagar la luz frontal tenue (apagarla reduce visibilidad pero permite avanzar en sigilo).
 - **Agacharse (`Shift`):** Reduce la velocidad a `2.5f` m/s y disminuye el radio de detección de los enemigos.
-- **Habilidad Activa (`Q`):** Desbloqueada solo al aceptar un `MecanismoDefensaSO` (`Embestida`, `DashSilencioso` o `CorazaMental`).
+- **Habilidad Activa (`Q`):** Desbloqueada solo al aceptar un `MecanismoDefensaSO` (`Ataque`, `DashSilencioso` o `Lucidez`).
 - **Pausa (`Esc`):** Congela el juego (`Time.timeScale = 0`) y muestra el espejo visual de estado.
 
 ### 2.2. Telemetría y Fórmulas del *Director de Alucinación*
@@ -156,7 +156,7 @@ Parámetros para crear los 4 *assets* en `Assets/ScriptableObjects/`:
 - `string textoPrompt` = `CONSENT_IMPETU_DESC`
 - `float multVelocidad` = `1.25f`
 - `float radioDeteccion` = `12.0f`
-- `TipoHabilidad habilidad` = `Embestida`
+- `TipoHabilidad habilidad` = `Ataque`
 - `float cooldownHabilidad` = `3.0f`
 - `Color colorViñetaUI` = `#9B2C2C` *(Rojo oscuro)*
 - `float opacidadViñetaUI` = `0.85f`
@@ -182,7 +182,7 @@ Parámetros para crear los 4 *assets* en `Assets/ScriptableObjects/`:
 - `string textoPrompt` = `CONSENT_TEMPLANZA_DESC`
 - `float multVelocidad` = `0.95f`
 - `float radioDeteccion` = `7.0f`
-- `TipoHabilidad habilidad` = `CorazaMental`
+- `TipoHabilidad habilidad` = `Lucidez`
 - `float cooldownHabilidad` = `4.0f`
 - `Color colorViñetaUI` = `#D69E2E` *(Ámbar claro)*
 - `float opacidadViñetaUI` = `0.45f`
@@ -196,9 +196,9 @@ Lógica base para el script `EnemyBillboardAI.cs`:
 2. **`Estado_Acecho (Stalk)`:** Se desplaza hacia el jugador a velocidad `3.2f` m/s (o mantiene bloqueo en pasillo).
 3. **`Estado_ImpactoJugador (Drain)`:** Al colisionar con el jugador, incrementa `nivelAlucinacion` en `+10` y aplica distorsión temporal de `1.5f` seg.
 4. **`Estado_ReaccionMecanismo (Stunned / Ignored)`:**
-   - *Ante `Embestida` (Ímpetu):* Retrocede por impulso físico y queda aturdido `2.0f` seg.
+   - *Ante `Ataque` (Ímpetu):* Retrocede por impulso físico y queda aturdido `2.0f` seg.
    - *Ante `DashSilencioso` (Cautela):* Pierde la línea de visión y regresa a `Estado_Reposo`.
-   - *Ante `CorazaMental` (Templanza):* El incremento sobre `nivelAlucinacion` al tocar al jugador se reduce al 50 %.
+   - *Ante `Lucidez` (Templanza):* El incremento sobre `nivelAlucinacion` al tocar al jugador se reduce al 50 %.
 
 ---
 
