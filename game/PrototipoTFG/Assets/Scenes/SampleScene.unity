@@ -559,10 +559,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80f4ed5f9965d7448bb115536f501be6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  mecanismoBase: {fileID: 0}
-  ramaImpetu: []
-  ramaCautela: []
-  ramaTemplanza: []
+  mecanismoBase: {fileID: 11400000, guid: 3ebcee747fe68a44e9119929fb8273fa, type: 2}
+  ramaImpetu:
+  - {fileID: 11400000, guid: 47edb0a6846fc0e49bc22063057312ed, type: 2}
+  - {fileID: 11400000, guid: 80708d52722fe0649bd4bb7bfacaef4e, type: 2}
+  ramaCautela:
+  - {fileID: 11400000, guid: 0440fb6b8c577dd4aba17c8a5a96f5ac, type: 2}
+  ramaTemplanza:
+  - {fileID: 11400000, guid: ba384373a9a5d9b45972575bac7be8f8, type: 2}
   contadorImpetu: 0
   contadorCautela: 0
   contadorTemplanza: 0
@@ -572,14 +576,14 @@ MonoBehaviour:
   indiceImpetu: 0
   indiceCautela: 0
   indiceTemplanza: 0
-  mecanismoActivo: {fileID: 0}
+  mecanismoActivo: {fileID: 11400000, guid: 3ebcee747fe68a44e9119929fb8273fa, type: 2}
   historialTransformaciones: []
   nivelAlucinacion: 0
-  accionesMinimasTramo: 0
-  umbralMayoriaBase: 0
+  accionesMinimasTramo: 0.6
+  umbralMayoriaBase: 0.45
   umbralMayoriaActual: 0
-  margenVentaja: 0
-  incrementoRechazo: 0
+  margenVentaja: 0.15
+  incrementoRechazo: 0.15
   consentimientoPendiente: 0
   mecanismoCandidato: {fileID: 0}
 --- !u!4 &1148484620
