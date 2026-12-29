@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -95,21 +94,37 @@ public class DirectorAlucinacion : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
+        if (mecanismoBase == null)
+        {
+            Debug.LogWarning("Mecanismo base no asignado en el Inspector. Asignando un mecanismo base por defecto.");
+        }
         // Inicializar mecanismo y umbral
         mecanismoActivo = mecanismoBase;
         umbralMayoriaActual = umbralMayoriaBase;
     }
 
-    
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
+    }
+
+
     //// Start is called before the first frame update
     //void Start()
     //{
-        
+
     //}
 
     // Update is called once per frame
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            return;
+        }
         if (Input.GetKeyDown(KeyCode.K))
         {
             EvaluarConsentimiento();
@@ -119,7 +134,7 @@ public class DirectorAlucinacion : MonoBehaviour
     // registro centralizado
     private void RegistroAlucinacion(Dimension dimension, float peso, float nivelAlu)
     {
-        if (consentimientoPendiente || (peso == 0f && nivelAlu == 0f))
+        if (Time.timeScale == 0f || consentimientoPendiente || (peso == 0f && nivelAlu == 0f))
         {
             return;
         }
@@ -189,7 +204,7 @@ public class DirectorAlucinacion : MonoBehaviour
     public void EvaluarConsentimiento()
     {
         //1.
-        if (consentimientoPendiente == true)
+        if (consentimientoPendiente == true || Time.timeScale == 0f)
         {
             return;
         }
@@ -212,7 +227,7 @@ public class DirectorAlucinacion : MonoBehaviour
         float segundoMayorValor = mayorValorYSegundo[1];
 
         //5.
-        if (mayorValor >= umbralMayoriaActual && (mayorValor - segundoMayorValor) >= margenVentaja)
+        if (mayorValor > segundoMayorValor && mayorValor >= umbralMayoriaActual && (mayorValor - segundoMayorValor) >= margenVentaja)
         {
             //6.
             Dimension dimGanadora = Dimension.Ninguna;
@@ -236,7 +251,7 @@ public class DirectorAlucinacion : MonoBehaviour
                 listaMecanismos = ramaTemplanza;
                 indiceActual = indiceTemplanza;
             }
-            if (listaMecanismos != null && indiceActual < listaMecanismos.Count)
+            if (listaMecanismos != null && indiceActual < listaMecanismos.Count && indiceActual >= 0)
             {
                 MecanismoDefensaSO candidato = listaMecanismos[indiceActual];
                 //7.
