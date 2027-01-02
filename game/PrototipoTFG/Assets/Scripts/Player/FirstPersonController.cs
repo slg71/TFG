@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class FirstPersonController : MonoBehaviour
@@ -10,6 +8,12 @@ public class FirstPersonController : MonoBehaviour
     private float velocidadAgachado = 2.5f;
     private float multVelocidadActual = 1f;
     public float gravity = -9.81f;
+
+    private float alturaNormal;
+    private Vector3 centroNormal;
+    private float camaraYNormal;
+    private float alturaAgachado = 1f;
+    private float velocidadAgachar = 10f;
 
     [Header("Camara")]
     public Transform camaraPlayer;
@@ -24,7 +28,7 @@ public class FirstPersonController : MonoBehaviour
     [SerializeField] private bool controlBlock = false;
 
     [Header("Mecanismo")]
-    private bool suscrito = false;
+    [SerializeField] private bool suscrito = false;
 
     //****************************************************************
     //********************** MAIN METODOS ****************************
@@ -34,6 +38,13 @@ public class FirstPersonController : MonoBehaviour
     void Start()
     {
         controller = GetComponent<CharacterController>();
+
+        alturaNormal = controller.height;
+        centroNormal = controller.center;
+        if (camaraPlayer != null)
+        {
+            camaraYNormal = camaraPlayer.localPosition.y;
+        }
 
         //reintento
         suscribir();
@@ -70,16 +81,17 @@ public class FirstPersonController : MonoBehaviour
             return;
         }
 
-        // mientras se mantenga presionado el shift, el player se agacha, si se suelta vuelve a la altura normal
-        if (Input.GetKey(KeyCode.LeftShift))
-        {
-            Agachar();
-        }
-        else
-        {
-            controller.height = 2f;
-            speed = velocidadBase * multVelocidadActual;
-        }
+        //// mientras se mantenga presionado el shift, el player se agacha, si se suelta vuelve a la altura normal
+        //if (Input.GetKey(KeyCode.LeftShift))
+        //{
+        //    Agachar();
+        //}
+        //else
+        //{
+        //    controller.height = 2f;
+        //    speed = velocidadBase * multVelocidadActual;
+        //}
+        ActualizarAgachado(Input.GetKey(KeyCode.LeftShift));
 
         Move();
         RotateCam();
@@ -136,10 +148,25 @@ public class FirstPersonController : MonoBehaviour
     //****************************************************************
     //*********************** MOVIMIENTO *****************************
     //****************************************************************
-    private void Agachar()
+    private void ActualizarAgachado(bool agachado)
     {
-        controller.height = 1f;
-        speed = velocidadAgachado * multVelocidadActual;
+        // Altura y velocidad objetivo (sin bajar nunca de radius * 2)
+        float alturaObjetivo = agachado ? Mathf.Max(alturaAgachado, controller.radius * 2f) : alturaNormal;
+        speed = (agachado ? velocidadAgachado : velocidadBase) * multVelocidadActual;
+
+        // Cambio suave de altura
+        controller.height = Mathf.Lerp(controller.height, alturaObjetivo, Time.deltaTime * velocidadAgachar);
+
+        // Cuánto ha bajado para compensar centro y cámara por igual
+        float bajada = alturaNormal - controller.height;
+        controller.center = new Vector3(centroNormal.x, centroNormal.y - (bajada * 0.5f), centroNormal.z);
+
+        if (camaraPlayer != null)
+        {
+            Vector3 posCam = camaraPlayer.localPosition;
+            posCam.y = camaraYNormal - bajada;
+            camaraPlayer.localPosition = posCam;
+        }
     }
 
     private void Move()
@@ -148,6 +175,10 @@ public class FirstPersonController : MonoBehaviour
         float moveZ = Input.GetAxis("Vertical"); // W S
 
         Vector3 direction = transform.right * moveX + transform.forward * moveZ;
+        if (direction.sqrMagnitude > 1f)
+        {
+            direction.Normalize();
+        }
         controller.Move(direction * speed * Time.deltaTime);
 
         // aplicar gravedad
@@ -161,6 +192,8 @@ public class FirstPersonController : MonoBehaviour
     }
     private void RotateCam()
     {
+        if (camaraPlayer == null) return;
+
         float mouseX = Input.GetAxis("Mouse X") * sensitivity;
         float mouseY = Input.GetAxis("Mouse Y") * sensitivity;
         

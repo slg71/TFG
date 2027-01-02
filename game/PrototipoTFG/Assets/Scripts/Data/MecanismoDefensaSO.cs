@@ -48,7 +48,7 @@ public class MecanismoDefensaSO : ScriptableObject
     
     [Header("UI")]
     // color de la víñeta UI
-    [SerializeField] private Color colorUI;
+    [SerializeField] private Color colorUI = Color.white;
     // opacidad
     [Range(0.0f, 1.0f)]
     [SerializeField] private float opacidadUI;
